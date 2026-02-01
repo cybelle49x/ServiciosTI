@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Empresa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="mostrar('inicio')">
+
+<header class="header">
+  <h1 class="logo">Mi Empresa</h1>
+
+  <nav class="nav">
+    <button onclick="mostrar('inicio')">Inicio</button>
+    <button onclick="mostrar('nosotros')">Nosotros</button>
+    <button onclick="mostrar('proyecto')">Proyecto y Servicios</button>
+    <button onclick="mostrar('contacto')">Contacto</button>
+  </nav>
+
+  <button class="admin-btn" onclick="abrirLogin()">Admin</button>
+</header>
+
+<main>
+  <section id="inicio" class="contenido">
+    <h2>Misión y Visión</h2>
+    
+    <div class="imagen-seccion">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+           alt="Equipo de trabajo colaborativo">
+    </div>
+    
+    <p><b>Misión:</b> Brindar soluciones tecnológicas confiables y eficientes que respondan a las necesidades específicas de cada cliente, garantizando calidad, seguridad y un alto nivel de desempeño. Nuestro compromiso es ofrecer herramientas innovadoras que optimicen procesos, impulsen la productividad y generen resultados sostenibles en el tiempo. A través de un enfoque centrado en la excelencia y la mejora continua, buscamos construir relaciones sólidas basadas en la confianza, aportando valor real mediante soluciones adaptadas a los retos actuales y futuros del entorno digital.</p>
+    
+    <div class="imagen-seccion">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+           alt="Visión de futuro">
+    </div>
+    
+    <p><b>Visión:</b> Ser una empresa líder en innovación digital, reconocida por impulsar la transformación tecnológica en diversos sectores, ofreciendo soluciones creativas y disruptivas que marquen tendencia en el mercado. Nuestro propósito es anticiparnos a las necesidades del entorno digital, desarrollando herramientas y servicios que potencien la competitividad de nuestros clientes, fomenten la eficiencia operativa y generen nuevas oportunidades de crecimiento. Aspiramos a consolidarnos como referente global en innovación, integrando talento, conocimiento y tecnología de vanguardia para construir un futuro más conectado, inteligente y sostenible.</p>
+  </section>
+
+  <section id="nosotros" class="contenido">
+    <h2>Nosotros</h2>
+    
+    <div class="imagen-seccion">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80" 
+           alt="Equipo de trabajo profesional">
+    </div>
+    
+    <p>
+      Somos un equipo profesional altamente capacitado y apasionado por lo que hacemos, comprometido con ofrecer un servicio de excelencia que refleje calidad en cada detalle. Actuamos con responsabilidad y ética en todas nuestras acciones, asegurando transparencia y confianza en la relación con nuestros clientes y aliados. Nuestra filosofía se basa en la mejora continua, buscando constantemente nuevas formas de optimizar procesos, innovar en soluciones y superar expectativas. Creemos en el trabajo colaborativo, en el desarrollo del talento humano y en la construcción de resultados sostenibles que generen un impacto positivo en la sociedad y en el entorno empresarial.
+    </p>
+  </section>
+
+  <section id="proyecto" class="contenido">
+    <h2>Proyecto y Servicios</h2>
+    
+    <div class="imagen-seccion">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+           alt="Desarrollo de software y tecnología">
+    </div>
+    
+    <ul>
+      <li>
+        <strong>Desarrollo Web:</strong> Creación de sitios y aplicaciones web modernas, adaptadas a las necesidades de cada cliente, con diseños responsivos, optimización para buscadores (SEO) y tecnologías de última generación que garantizan rendimiento y seguridad.
+      </li>
+      <li>
+        <strong>Sistemas Administrativos:</strong> Implementación de plataformas personalizadas para la gestión eficiente de procesos internos, como control de inventarios, facturación, recursos humanos y análisis de datos, facilitando la toma de decisiones estratégicas.
+      </li>
+      <li>
+        <strong>Consultoría Tecnológica:</strong> Asesoría especializada para identificar oportunidades de mejora, optimizar la infraestructura tecnológica y diseñar planes de transformación digital que impulsen la competitividad y el crecimiento sostenible de las organizaciones.
+      </li>
+      <li>
+        <strong>Soporte Técnico:</strong> Atención integral para garantizar el correcto funcionamiento de sistemas y equipos, con mantenimiento preventivo y correctivo, asistencia remota y presencial, así como soluciones rápidas y efectivas ante cualquier incidencia.
+      </li>
+    </ul>
+  </section>
+
+  <section id="contacto" class="contenido">
+    <h2>Contacto</h2>
+    
+    <div class="imagen-seccion">
+      <img src="https://images.unsplash.com/photo-1534531173927-aeb928d54385?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+           alt="Contacto y comunicación">
+    </div>
+    
+    <input id="nombre" placeholder="Nombre">
+    <input id="correo" type="email" placeholder="Correo">
+    <textarea id="mensaje" placeholder="Mensaje"></textarea>
+    <button onclick="enviar()">Enviar mensaje</button>
+  </section>
+</main>
+
+<!-- MODAL LOGIN -->
+<div id="modalLogin" class="modal">
+  <div class="modal-content">
+    <span class="cerrar" onclick="cerrarLogin()">×</span>
+    <h2>Login Administrador</h2>
+    <input id="user" placeholder="Usuario">
+    <input id="pass" type="password" placeholder="Contraseña">
+    <button onclick="login()">Iniciar sesión</button>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

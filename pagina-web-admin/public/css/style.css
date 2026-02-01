@@ -1,0 +1,301 @@
+/* =====================
+   RESET Y VARIABLES
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-main: #0f172a;
+  --bg-card: #111827;
+  --bg-header: #020617;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --accent: #f59e0b;
+}
+
+/* =====================
+   BODY
+===================== */
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* =====================
+   HEADER
+===================== */
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(8px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 18px 40px;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* =====================
+   NAV
+===================== */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.nav button {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 4px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.nav button:hover {
+  color: var(--text-main);
+}
+
+.nav button:hover::after {
+  width: 100%;
+}
+
+/* =====================
+   ADMIN BUTTON
+===================== */
+.admin-btn {
+  background: var(--accent);
+  color: #1f2937;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+}
+
+/* =====================
+   MAIN CONTENT
+===================== */
+main {
+  max-width: 950px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+/* =====================
+   SECTIONS
+===================== */
+.contenido {
+  display: none;
+  background: var(--bg-card);
+  padding: 40px;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+  animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contenido h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.contenido p,
+.contenido li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.contenido ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+/* =====================
+   FORMULARIO CONTACTO
+===================== */
+input, textarea {
+  width: 100%;
+  background: #020617;
+  border: 1px solid #1e293b;
+  color: var(--text-main);
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+textarea {
+  resize: none;
+  height: 140px;
+}
+
+.contenido button {
+  background: var(--primary);
+  border: none;
+  color: white;
+  padding: 14px;
+  width: 100%;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contenido button:hover {
+  background: var(--primary-hover);
+}
+
+/* =====================
+   MODAL LOGIN
+===================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.85);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  padding: 35px;
+  width: 320px;
+  border-radius: 20px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  position: relative;
+  animation: fadeUp 0.3s ease;
+}
+
+.cerrar {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .header {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .admin-btn {
+    justify-self: center;
+  }
+}
+
+/* =====================
+   ESTILOS PARA IMÁGENES (MINIMALISTA)
+===================== */
+
+.imagen-seccion {
+  margin: 20px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.imagen-seccion img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Espaciado adicional para textos después de imágenes */
+.contenido p:has(+ .imagen-seccion),
+.contenido h2:has(+ .imagen-seccion),
+.imagen-seccion + p,
+.imagen-seccion + ul {
+  margin-top: 25px;
+}
+
+/* Para el caso específico de la lista en servicios */
+#proyecto .imagen-seccion + ul {
+  margin-top: 25px;
+}
+
+/* Responsive para imágenes */
+@media (max-width: 768px) {
+  .imagen-seccion {
+    margin: 15px 0;
+  }
+  
+  .imagen-seccion img {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imagen-seccion img {
+    height: 150px;
+  }
+}
